@@ -34,6 +34,10 @@ Unity olmadan deneme (Terminal 3):
 
 Unity: Robotics > ROS Settings'te protokol **ROS2**, ROS IP bilgisayarın IP'si, port 10000.
 
+Gözlüksüz Unity denemesi: Terminal 1 ve 2 açıkken Unity menüsünden **RAMPA > FR3 çizim testi**.
+Hazır bir çizgiyi planlatır, Unity'deki kolda ve sahte robotta oynatır; sonuç Console'da
+`[FR3 TEST]` satırlarındadır. Gerçek robot bağlıyken kullanmayın.
+
 Notlar:
 - İmaj yalnızca sahte robot içindir: `fr3_ros_controllers.yaml` içinde kol denetleyicisi
   `effort` yerine `position` arayüzüne çevrilir. Sahte robotta gripper yoktur; `gripper`
