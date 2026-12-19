@@ -271,7 +271,7 @@ public class TrainAndTest : MonoBehaviour
     // only called once, at the start
     public void GetTrainingDataResponse(GetTrainingDataServiceResponse response) {
         //trajectory_list should be a list of lists of poses
-        foreach (var trajectory in response.trajectoryList) {
+        foreach (var trajectory in response.trajectory_list) {
             List<Vector3> poses = new List<Vector3>();
             List<Quaternion> orientations = new List<Quaternion>();
             

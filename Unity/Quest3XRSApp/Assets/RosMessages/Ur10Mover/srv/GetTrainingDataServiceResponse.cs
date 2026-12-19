@@ -13,35 +13,35 @@ namespace RosMessageTypes.Ur10Mover
         public const string k_RosMessageName = "ur10_mover/GetTrainingDataService";
         public override string RosMessageName => k_RosMessageName;
 
-        public ListOfPosesMsg[] trajectoryList;
+        public ListOfPosesMsg[] trajectory_list;
 
         public GetTrainingDataServiceResponse()
         {
-            this.trajectoryList = new ListOfPosesMsg[0];
+            this.trajectory_list = new ListOfPosesMsg[0];
         }
 
-        public GetTrainingDataServiceResponse(ListOfPosesMsg[] trajectoryList)
+        public GetTrainingDataServiceResponse(ListOfPosesMsg[] trajectory_list)
         {
-            this.trajectoryList = trajectoryList;
+            this.trajectory_list = trajectory_list;
         }
 
         public static GetTrainingDataServiceResponse Deserialize(MessageDeserializer deserializer) => new GetTrainingDataServiceResponse(deserializer);
 
         private GetTrainingDataServiceResponse(MessageDeserializer deserializer)
         {
-            deserializer.Read(out this.trajectoryList, ListOfPosesMsg.Deserialize, deserializer.ReadLength());
+            deserializer.Read(out this.trajectory_list, ListOfPosesMsg.Deserialize, deserializer.ReadLength());
         }
 
         public override void SerializeTo(MessageSerializer serializer)
         {
-            serializer.WriteLength(this.trajectoryList);
-            serializer.Write(this.trajectoryList);
+            serializer.WriteLength(this.trajectory_list);
+            serializer.Write(this.trajectory_list);
         }
 
         public override string ToString()
         {
             return "GetTrainingDataServiceResponse: " +
-            "\ntrajectoryList: " + System.String.Join(", ", trajectoryList.ToList());
+            "\ntrajectory_list: " + System.String.Join(", ", trajectory_list.ToList());
         }
 
 #if UNITY_EDITOR

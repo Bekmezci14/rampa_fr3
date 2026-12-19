@@ -82,44 +82,38 @@ public class TrajectoryHelperFunctions : MonoBehaviour
 
     public void SetJointAngles(JointTrajectoryPointMsg t)
     {
-        var jointPositions = t.positions;
-
-        for (var i = 0; i < jointPositions.Length; i++)
-        {
-            if (jointPositions[i] > Mathf.PI)
-            {
-                jointPositions[i] = jointPositions[i] - 2 * Mathf.PI;
-            }
-            else if (jointPositions[i] < -Mathf.PI)
-            {
-                jointPositions[i] = jointPositions[i] + 2 * Mathf.PI;
-            }
-        }
-        
-        var result = jointPositions.Select(r => r * Mathf.Rad2Deg / 360).ToArray();
-        SetSliders(result);
+        SetSliders(GetJointAngles(t));
     }
-    
-    
+
+
+    // Joint angles of a trajectory point in slider units (1 = one full turn).
     public double[] GetJointAngles(JointTrajectoryPointMsg t)
     {
-        var jointPositions = t.positions;
-        
-        for (var i = 0; i < jointPositions.Length; i++)
+        return t.positions.Select((radians, i) => i < Sliders.Length
+            ? ToSliderTurns(radians, Sliders[i].minValue, Sliders[i].maxValue)
+            : radians / (2 * Math.PI)).ToArray();
+    }
+
+    // Converts radians to turns, adding or removing a full turn only when that brings
+    // the angle into (or closer to) the joint's own range. A fixed -180..180 wrap does not
+    // work for the FR3: joint 6 moves between 25 and 265 degrees.
+    private static double ToSliderTurns(double radians, double min, double max)
+    {
+        double turns = radians / (2 * Math.PI);
+        double best = turns;
+        double bestError = Math.Max(0, Math.Max(min - turns, turns - max));
+        foreach (double candidate in new[] { turns - 1, turns + 1 })
         {
-            if (jointPositions[i] > Mathf.PI)
+            double error = Math.Max(0, Math.Max(min - candidate, candidate - max));
+            if (error < bestError)
             {
-                jointPositions[i] = jointPositions[i] - 2 * Mathf.PI;
-            }
-            else if (jointPositions[i] < -Mathf.PI)
-            {
-                jointPositions[i] = jointPositions[i] + 2 * Mathf.PI;
+                best = candidate;
+                bestError = error;
             }
         }
-
-        return  jointPositions.Select(r => r * Mathf.Rad2Deg / 360).ToArray();
+        return best;
     }
-    
+
     public void SetSliders(double[] jointAngles)
     {
 

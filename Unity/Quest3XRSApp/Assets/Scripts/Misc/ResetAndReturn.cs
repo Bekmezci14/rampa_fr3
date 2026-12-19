@@ -23,7 +23,9 @@ public class ResetandReturn : MonoBehaviour
     public DrawServiceWithInspect drawServiceWithInspect;
     ROSConnection m_Ros;
     public TrajectoryHelperFunctions HelperFunctions;
-    private double[] _resetCondition = {0.0f, -0.0477f, 0.0f, 0.0796f, 0.0f, 0.1273f, 0.0f};
+    // FR3 "ready" pose in slider units (1 = one full turn).
+    // Same as HOME_POSE in Ros/ros2_ws/src/ur10_mover/scripts/fr3_common.py.
+    private double[] _resetCondition = {0.0, -0.125, 0.0, -0.375, 0.0, 0.25, 0.125};
 
     public TMP_Text debugText;
     

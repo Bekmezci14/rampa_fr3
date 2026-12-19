@@ -9,6 +9,10 @@ public class HandleGripper : MonoBehaviour
     public ArticulationBody finger1;
     public ArticulationBody finger2;
 
+    // Franka Hand fingers slide: position of each finger in metres.
+    public float fingerOpenPosition = 0.04f;
+    public float fingerClosedPosition = 0f;
+
     private string m_RosServiceName_Gripper = "gripper";
     private ROSConnection m_Ros;
 
@@ -18,6 +22,9 @@ public class HandleGripper : MonoBehaviour
     {
         m_Ros = ROSConnection.GetOrCreateInstance();
         m_Ros.RegisterRosService<GripperServiceRequest, GripperServiceResponse>(m_RosServiceName_Gripper);
+
+        // The first press closes the gripper, so show it open until then.
+        SetFingerTargets(fingerOpenPosition);
     }
 
     void Update()
@@ -35,11 +42,11 @@ public class HandleGripper : MonoBehaviour
 
         if (state == 0) {
             state = 1;
-            SetFingerTargets(5f);
+            SetFingerTargets(fingerClosedPosition);
             SendGripperCommand("close");
         } else {
             state = 0;
-            SetFingerTargets(0.0f);
+            SetFingerTargets(fingerOpenPosition);
             SendGripperCommand("open");
         }
 
